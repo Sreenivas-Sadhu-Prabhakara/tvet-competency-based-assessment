@@ -1,0 +1,57 @@
+{
+  "_README": [
+    "This file is EMPTY ON PURPOSE. It ships with no competency content.",
+    "Competency-Based Curricula (CBC) and Training Regulations are published",
+    "TESDA documents. Their units of competency, elements and performance",
+    "criteria are not reproduced in this repository and were not written from",
+    "memory anywhere in it. An authoritative-looking checklist that was wrong",
+    "would fabricate the basis of somebody's certification, which is worse than",
+    "an empty file the centre has to fill in.",
+    "",
+    "Fill it in from the document your centre holds, then load it in the app",
+    "(CBC checklists -> Load a checklist file). The app stamps who loaded it",
+    "and when, and prints the 'source' block below on every Result Summary, so",
+    "a reader can always see which document and which edition a candidate was",
+    "assessed against.",
+    "",
+    "Rules the loader enforces, so a half-read file can never look complete:",
+    "  * every qualification needs code, title, trainingRegulations and a",
+    "    source block with documentTitle, publisher and version;",
+    "  * a qualification needs at least one unit, a unit at least one criterion,",
+    "    and a criterion needs text;",
+    "  * codes must be unique; evidenceRequired must be true or false;",
+    "  * loadedBy / loadedAt inside the file are IGNORED - the record of who",
+    "    loaded a document belongs to the app, not to the document;",
+    "  * one bad line and NOTHING loads, and the app names the line.",
+    "",
+    "Delete the '_example' key below once you have added your own entries; it",
+    "is there to show the shape of the file and is not TESDA content."
+  ],
+  "formatVersion": 1,
+  "qualifications": [],
+  "_example": {
+    "code": "<qualification code exactly as printed in the Training Regulations>",
+    "title": "<qualification title exactly as printed>",
+    "trainingRegulations": "<the TR document and edition your centre holds>",
+    "source": {
+      "documentTitle": "<the CBC document you are transcribing from>",
+      "publisher": "<who published it, as printed on it>",
+      "version": "<edition, version or date as printed on it>",
+      "reference": "<page, section or file reference inside that document>"
+    },
+    "units": [
+      {
+        "code": "<unit of competency code>",
+        "title": "<unit of competency title>",
+        "items": [
+          {
+            "code": "<optional; the app derives <unitCode>#<n> when absent>",
+            "text": "<performance criterion, transcribed as printed>",
+            "method": "<evidence-gathering method the document names>",
+            "evidenceRequired": true
+          }
+        ]
+      }
+    ]
+  }
+}

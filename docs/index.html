@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>TVET competency-based assessment recorder for TESDA assessment centres · Open MSME</title>
+<meta name="description" content="Free offline Android tablet app for TESDA assessment centres and accredited competency assessors: load your own CBC checklist, rate every performance criterion, capture photo and video evidence, and produce a Competency Assessment Result Summary. Append-only, on the tablet, never uploaded.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="TVET competency-based assessment recorder for TESDA assessment centres">
+<meta property="og:description" content="Replaces the folder of rating sheets and observation checklists. The assessor judges; the app records — append-only, with the CBC source stamped on every sheet.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">competency assessment recorder</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Education &amp; training · Philippines</div>
+      <h1>TVET competency-based assessment recorder</h1>
+      <p class="lede">A competency assessment produces rating sheets, observation checklists and portfolio photographs mapped to every CBC unit &mdash; and most of it is captured on paper that goes home in a folder. This tablet app keeps that evidence properly: the centre&rsquo;s own CBC checklist, a rating against every criterion, photo and video taken on the spot, and a Result Summary that says exactly what is recorded and what is missing.</p>
+      <div class="who">
+        <span class="pill">TESDA assessment centres and accredited competency assessors</span>
+        <span class="pill reg">CBC checklist, loaded by the centre</span>
+        <span class="pill reg">Training Regulations, as stated</span>
+        <span class="pill reg">Append-only record</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>Two things it will not do</h2>
+        <p><strong>It never decides.</strong> The competency decision is the accredited assessor&rsquo;s. There is no function anywhere in the app that turns ratings into an outcome, and a test fails the build if one is ever added. A decision exists in the record only once an assessor has pressed it, and it is printed with their name against it. The strongest thing the app says by itself is &ldquo;ready for the assessor&rsquo;s decision&rdquo; &mdash; a statement about the paperwork, not about the candidate.</p>
+        <p><strong>It ships no competency content.</strong> Competency-Based Curricula and Training Regulations are published TESDA documents. Their units, elements and performance criteria are not reproduced in this app and were not written from memory anywhere in it: an official-looking checklist that was wrong would fabricate the basis of somebody&rsquo;s certification. The centre transcribes its own document into a JSON file and loads it; the app stamps who loaded it and when, and prints the source and version on every sheet.</p>
+
+        <h2>What it does</h2>
+        <p><strong>Loads the centre&rsquo;s CBC checklist</strong> per qualification, with the document title, publisher, version and a page or section reference the centre entered. One bad line and <em>nothing</em> loads &mdash; the app names the JSON path that failed, because a checklist missing half its criteria would read on screen as a candidate who has been fully assessed.</p>
+        <p><strong>Records a rating against every performance criterion</strong>: observed / demonstrated, not observed, or not applicable. No scores and no totals &mdash; a competency assessment is a judgement against criteria, and a number would invite the tool to add them up.</p>
+        <p><strong>Captures photo and video evidence</strong> with the tablet&rsquo;s own camera, against a unit or against one criterion. If the tablet will not store the file, no evidence line is written at all: a record naming evidence nobody can open is worse than one naming none.</p>
+        <p><strong>Shows what is still missing</strong>, per unit: <em>no checklist loaded</em>, <em>nothing recorded yet</em>, <em>ratings incomplete</em>, <em>evidence incomplete</em>, or <em>ready for the assessor&rsquo;s decision</em>. An absence always reads as an absence.</p>
+        <p><strong>Records the assessor&rsquo;s decision</strong> per unit and overall, in their name, with the basis in their words. A decision taken while the record still had gaps is marked as such &mdash; marked, not blocked, because the assessor judges.</p>
+        <p><strong>Produces the Competency Assessment Result Summary</strong> listing every unit, every gap and whose decision each one is. A unit with no decision reads <code>NO DECISION RECORDED</code>; a session with no overall result reads <code>NO OVERALL RESULT RECORDED</code>. Nothing is left blank for a reader to fill in with an assumption.</p>
+
+        <h2>Append-only, like the paper it replaces</h2>
+        <p>This record decides whether a person may work in their trade, so it behaves like the paper register and not like a database row.</p>
+        <ul>
+          <li><strong>No edit path and no delete path</strong>, not even a private one.</li>
+          <li><strong>No back-dating.</strong> Every line carries the app&rsquo;s own clock reading; a line timed before the previous one is refused outright. If the tablet clock is wrong, fix the clock.</li>
+          <li><strong>A correction is a new line</strong> naming the line it replaces and saying why. The original stays in the register, stays readable, and is struck through in the audit trail. A line can be corrected once, so the chain never forks.</li>
+          <li><strong>Nothing is totalled and stored.</strong> A unit&rsquo;s state is worked out by replaying the entries every time.</li>
+          <li><strong>Two kinds of date, kept apart:</strong> the assessment date the centre typed, and the time the app recorded a line. Both are printed, and the app says so when they disagree.</li>
+        </ul>
+
+        <h2>Worked example</h2>
+        <p>A centre loads its checklist for one qualification &mdash; two units, four criteria &mdash; transcribed from the CBC document it holds. An assessor opens an assessment for a candidate on 15 December and works through the first unit.</p>
+        <ul>
+          <li>Criterion 1 rated <em>observed</em> &rarr; unit reads <strong>ratings incomplete</strong> (1 of 2).</li>
+          <li>Criterion 2 rated <em>observed</em> &rarr; unit reads <strong>evidence incomplete</strong>: the loaded document marks criterion&nbsp;1 as needing evidence and none has been captured.</li>
+          <li>A photo of the whole unit is taken &rarr; still <strong>evidence incomplete</strong>: evidence for the unit does not satisfy a criterion the document says needs its own.</li>
+          <li>A photo against criterion&nbsp;1 &rarr; unit reads <strong>ready for the assessor&rsquo;s decision</strong>. Still no result: the app has not decided anything.</li>
+          <li>The assessor presses <strong>COMPETENT</strong>, confirming &ldquo;I, B. Reyes, record this as my own competency decision.&rdquo; The sheet now reads <code>Assessor&rsquo;s decision: COMPETENT &mdash; recorded by B. Reyes</code>.</li>
+          <li>The assessor realises criterion&nbsp;1 was ticked on the wrong line. The app asks why, writes a <em>new</em> rating line naming the old one, and the old line stays in the audit trail struck through, with the reason beside it.</li>
+        </ul>
+        <p>Rate every criterion <em>not observed</em> and the unit still reads &ldquo;ready for the assessor&rsquo;s decision&rdquo; with no result: the app will not turn two &ldquo;not observed&rdquo; into &ldquo;not yet competent&rdquo;. If no checklist is loaded for the qualification, the whole session reads <em>No checklist loaded</em> and the sheet prints &ldquo;NONE. This app holds no CBC checklist &hellip; Nothing below was checked against any checklist.&rdquo;</p>
+
+        <div class="note">
+          <p><strong>Layout notice.</strong> The Competency Assessment Result Summary this app produces is <strong>this app&rsquo;s own working layout, not a TESDA form</strong>, and is not a transcription of one. It is a plain-text working sheet so a centre can read back what it recorded. <strong>Check it against TESDA&rsquo;s current prescribed Competency Assessment Result Summary before submitting anything.</strong> The notice is printed on the sheet itself, top and bottom, and shown on the screen that produces it. The layout lives in exactly one file, and a test fails the build if it is duplicated.</p>
+        </div>
+
+        <p>An extract of the sheet the app produces:</p>
+<pre><code>========================================================================
+                  COMPETENCY ASSESSMENT RESULT SUMMARY
+             (working sheet — see the layout notice below)
+========================================================================
+LAYOUT NOTICE: this sheet is this app’s own working layout, not a TESDA
+form. Check it against TESDA’s current prescribed Competency Assessment
+Result Summary before submitting anything.
+------------------------------------------------------------------------
+Assessment centre: (centre as entered)
+Centre accreditation (as stated): (as entered) (not verified by this app)
+------------------------------------------------------------------------
+Assessment date entered by the centre: 2026-12-15
+Session opened in this app at: 2026-12-15 09:02 UTC
+------------------------------------------------------------------------
+CHECKLIST LOADED FOR THIS QUALIFICATION
+  (document title) — (publisher), (version) ((reference))
+  Loaded by (name) at 2026-12-15 09:01 UTC; 2 unit(s), 4 criteria.
+  Transcribed by the centre from the document named above — this app
+  ships no competency content of its own.
+------------------------------------------------------------------------
+UNITS OF COMPETENCY
+
+(unit code)  (unit title)
+  Criteria rated: 2 of 2
+  Evidence captured: 2 (centre asks for 1 per unit)
+  Record state: Ready for the assessor’s decision
+  Assessor’s decision: COMPETENT
+    recorded by B. Reyes at 2026-12-15 09:08 UTC
+    basis: observed the full task twice
+
+(second unit code)  (second unit title)
+  Criteria rated: 0 of 2
+  No rating recorded: (criterion codes)
+  Record state: Nothing recorded yet
+  Assessor’s decision: NO DECISION RECORDED
+------------------------------------------------------------------------
+OVERALL RESULT
+  NO OVERALL RESULT RECORDED. This app does not work one out: the
+  competency decision is the accredited assessor’s and has to be
+  recorded as theirs.
+------------------------------------------------------------------------</code></pre>
+        <p>Names in this example are made up. Unit codes, titles and criteria are shown as placeholders because this app ships none.</p>
+
+        <h2>The rules it works with</h2>
+        <ul>
+          <li><strong>TESDA competency-based assessment</strong> &mdash; the app records evidence and the accredited assessor&rsquo;s own decision. It is not a submission, and it certifies nobody. Certification is TESDA&rsquo;s.</li>
+          <li><strong>Competency-Based Curriculum (CBC)</strong> &mdash; units of competency and performance criteria come from the centre&rsquo;s own transcription, stamped with the document, publisher, version and reference the centre entered. The app ships no CBC content and validates none of it.</li>
+          <li><strong>Training Regulations (TR)</strong> &mdash; recorded per qualification as the centre stated it, and printed on the sheet. <strong>Programme registration against the TR is a different job</strong>, done by the sibling tool <a href="https://sreenivas-sadhu-prabhakara.github.io/tesda-utpras-program-registration/">tesda-utpras-program-registration</a>.</li>
+          <li><strong>Assessor and centre accreditation</strong> &mdash; recorded as stated, printed with &ldquo;not verified by this app&rdquo; beside it.</li>
+        </ul>
+        <p>No circular numbers, form numbers, fees or validity periods are built in, because none could be stated with confidence. The one numeric setting &mdash; how many pieces of evidence a unit needs &mdash; is labelled everywhere as <strong>the centre&rsquo;s own policy, not a TESDA requirement</strong>.</p>
+
+        <h2>Who can read the data</h2>
+        <p>One JSON file and one <code>evidence/</code> folder in the app&rsquo;s private directory on the tablet. It holds candidates&rsquo; names, their ratings, and <strong>photographs and video of real people &mdash; personal data</strong>. Anyone who can unlock the tablet and open the app can read all of it: the app has no password of its own, and the device lock and the centre&rsquo;s custody of the tablet are the only protection. On Android another app cannot read the folder, but anyone with physical access, a device backup or a factory-restore can.</p>
+        <p><strong>Nothing is ever uploaded.</strong> There is no network code and the released Android build declares no INTERNET permission; a test fails the build if an HTTP client, a socket or a web import appears anywhere in the source. Evidence file names are built from an opaque entry id alone &mdash; no candidate name, reference, qualification or date &mdash; so a directory listing or a share dialog leaks nothing about who is in the picture. The Result Summary is shared as text through the tablet&rsquo;s own share sheet; evidence files are never attached.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer with Dart 3.12. Connect an Android tablet, or start an emulator:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/tvet-competency-based-assessment.git
+cd tvet-competency-based-assessment
+
+flutter pub get
+flutter run                 # on a connected tablet or emulator
+
+flutter test                # loader, register rules, readiness engine, sheet, UI
+flutter analyze
+
+flutter build apk --release</code></pre>
+        <p>No fonts are bundled or fetched: the app uses the platform&rsquo;s own type, so it works with no network and honours the text size the user has set. <code>checklists/template.json</code> is the checklist format, documented and deliberately empty.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>The centre&rsquo;s own checklist</h3><p>Loaded from its own file, stamped with the source and version, printed on every sheet. The app ships none.</p></div>
+        <div class="feat"><h3>The assessor decides</h3><p>No ratings-to-outcome function exists. Every decision carries the name of the person who made it.</p></div>
+        <div class="feat"><h3>Evidence on the spot</h3><p>Photo and video from the tablet camera, against a unit or a single criterion, stored locally and never uploaded.</p></div>
+        <div class="feat"><h3>Gaps read as gaps</h3><p>No checklist loaded, ratings incomplete, evidence incomplete &mdash; never a clean pass by omission.</p></div>
+        <div class="feat"><h3>Corrections, not edits</h3><p>A new line names the one it replaces and says why; the original stays, struck through, in the audit trail.</p></div>
+        <div class="feat"><h3>CSV backup</h3><p>Every line ever written, corrections included, out through the share sheet. There is no cloud copy.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does not decide, does not certify, and is not a submission to TESDA. It ships no CBC, TR or competency content and verifies none of what is loaded. The Result Summary layout is its own, not TESDA&rsquo;s prescribed form &mdash; check it before filing. No cloud, no sync, no backup, no second device: one tablet, one record, and if the tablet is lost so is the record. Nothing stated &mdash; assessor accreditation, centre accreditation, TR edition, candidate reference &mdash; is verified. No scheduling, fees, candidate registration or programme registration. No editing and no deleting, including of evidence. It does not timestamp, watermark, hash or sign the files and does not claim to be tamper-evident. No audio, no on-screen signatures, no direct printing. Android only, English only, one assessor name per tablet.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+name: tvet_assessment_recorder
+description: "Records TESDA competency assessment evidence and the assessor's own competency decisions against a CBC checklist the centre loads. Offline, on the tablet, no account."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  file_selector: ^1.0.3      # load the centre's own CBC checklist file
+  image_picker: ^1.2.4       # photo and video evidence, from the tablet camera
+  path_provider: ^2.1.6      # the app's private folder, where the record lives
+  share_plus: ^13.3.1        # hand the Result Summary to the user's own printer
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # No bundled or downloaded fonts: the app uses the platform's own type.
